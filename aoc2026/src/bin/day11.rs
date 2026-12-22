@@ -1,6 +1,4 @@
-use std::{collections::HashSet, fs, time::Instant};
-
-use itertools::Itertools;
+use std::{fs, time::Instant};
 
 fn main() {
   let input = fs::read_to_string("data/day11.txt").expect("Unable to load input file");

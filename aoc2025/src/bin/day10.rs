@@ -1,9 +1,6 @@
-use std::cmp::Ordering;
-use std::collections::VecDeque;
 use std::fs;
 use std::time::Instant;
 
-use hashbrown::HashSet;
 use itertools::Itertools;
 use microlp::{LinearExpr, Problem};
 use rayon::prelude::*;
@@ -102,7 +99,7 @@ fn part2(input: &str) -> u64 {
       let mut problem = Problem::new(microlp::OptimizationDirection::Minimize);
       let max = target.iter().max().unwrap();
       let variables = (0..buttons.len())
-        .map(|_| problem.add_integer_var(1.0, (0, *max as i32)))
+        .map(|_| problem.add_integer_var(1.0, (0.0, *max as f64)))
         .collect_vec();
 
       for (i, t) in target.iter().enumerate() {
@@ -119,7 +116,13 @@ fn part2(input: &str) -> u64 {
           *t as f64,
         );
       }
-      problem.solve().unwrap().objective().round() as u64
+      problem
+        .solve()
+        .unwrap()
+        .solution()
+        .unwrap()
+        .objective()
+        .round() as u64
     })
     .sum()
 }

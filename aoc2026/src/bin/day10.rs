@@ -1,8 +1,10 @@
 use std::{
-  cmp::Reverse, collections::{BinaryHeap, HashMap, HashSet, VecDeque}, fs, ops::Add, time::Instant,
+  cmp::Reverse,
+  collections::{BinaryHeap, HashMap, HashSet, VecDeque},
+  fs,
+  ops::Add,
+  time::Instant,
 };
-
-use itertools::Itertools;
 
 fn main() {
   let input = fs::read_to_string("data/day10.txt").expect("Unable to load input file");
@@ -95,7 +97,9 @@ fn astar(area: &HashMap<Point, char>, start: Point) -> u64 {
   q.push_back((start, 0));
 
   while let Some((p, dist)) = q.pop_front() {
-    if seen.contains(&p) { continue }
+    if seen.contains(&p) {
+      continue;
+    }
     let c = *area.get(&p).unwrap();
     if c == SHELTER {
       return dist;
@@ -111,36 +115,54 @@ fn astar(area: &HashMap<Point, char>, start: Point) -> u64 {
 }
 
 fn score_broadcast(area: &HashMap<Point, char>) -> u64 {
-  let robots: Vec<Point> = area.iter().filter(|(_, c)| **c == ROBOT).map(|(p, _)| p).cloned().collect();
+  let robots: Vec<Point> = area
+    .iter()
+    .filter(|(_, c)| **c == ROBOT)
+    .map(|(p, _)| p)
+    .cloned()
+    .collect();
   astar_broadcast(area, robots)
 }
 
 fn astar_broadcast(area: &HashMap<Point, char>, start: Vec<Point>) -> u64 {
   let mut dist_est_cache: HashMap<Point, u64> = HashMap::new();
   let mut dist_est = |p: &Vec<Point>| {
-    p.iter().map(|pp| {
-      match dist_est_cache.get(pp) {
+    p.iter()
+      .map(|pp| match dist_est_cache.get(pp) {
         Some(d) => *d,
         None => {
           let d = astar(area, *pp);
           dist_est_cache.insert(*pp, d);
           d
         }
-      }
-    }).max().unwrap()
+      })
+      .max()
+      .unwrap()
   };
 
   let mut q = BinaryHeap::new();
   let mut seen = HashSet::new();
-  q.push(Reverse((dist_est(&start), 0, start))); 
+  q.push(Reverse((dist_est(&start), 0, start)));
 
   while let Some(Reverse((_, dist, robots))) = q.pop() {
-    if seen.contains(&robots) {continue}
-    let tiles: Vec<char> = robots.iter().map(|p| area.get(p).unwrap().clone()).collect();
-    if tiles.iter().all(|c| *c == SHELTER) { return dist; }
+    if seen.contains(&robots) {
+      continue;
+    }
+    let tiles: Vec<char> = robots
+      .iter()
+      .map(|p| area.get(p).unwrap().clone())
+      .collect();
+    if tiles.iter().all(|c| *c == SHELTER) {
+      return dist;
+    }
     for dir in DIRS {
-      if let Some(new_robots) = move_robots(area, &robots, dir) { q.push(Reverse((dist_est(&new_robots) + dist + 1, dist+1, new_robots))) };
-      
+      if let Some(new_robots) = move_robots(area, &robots, dir) {
+        q.push(Reverse((
+          dist_est(&new_robots) + dist + 1,
+          dist + 1,
+          new_robots,
+        )))
+      };
     }
     seen.insert(robots);
   }
@@ -148,10 +170,21 @@ fn astar_broadcast(area: &HashMap<Point, char>, start: Vec<Point>) -> u64 {
 }
 
 fn move_robots(area: &HashMap<Point, char>, robots: &[Point], dir: Point) -> Option<Vec<Point>> {
-  let new_robots = robots.iter().map(|r| {
-    let new_pos = *r + dir;
-    if *area.get(&new_pos).unwrap() == CRYSTAL { *r } else { new_pos }
-  }).collect();
+  let new_robots = robots
+    .iter()
+    .map(|r| {
+      let new_pos = *r + dir;
+      if *area.get(&new_pos).unwrap() == CRYSTAL {
+        *r
+      } else {
+        new_pos
+      }
+    })
+    .collect();
 
-  if robots.iter().zip(&new_robots).any(|(r1, r2)| r1 != r2) { Some(new_robots) } else { None }
+  if robots.iter().zip(&new_robots).any(|(r1, r2)| r1 != r2) {
+    Some(new_robots)
+  } else {
+    None
+  }
 }

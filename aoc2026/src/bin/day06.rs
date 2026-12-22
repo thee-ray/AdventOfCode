@@ -4,8 +4,6 @@ use std::{
   time::Instant,
 };
 
-use itertools::Itertools;
-
 fn main() {
   let input = fs::read_to_string("data/day06.txt").expect("Unable to load input file");
 
@@ -99,7 +97,9 @@ impl Grid {
   }
 
   fn locate(&self, id: u64) -> (u64, u64) {
-    let m = ((self.0.len() as f64).sqrt() as u64).checked_sub(1).unwrap();
+    let m = ((self.0.len() as f64).sqrt() as u64)
+      .checked_sub(1)
+      .unwrap();
 
     let corners: Vec<u64> = self
       .0
@@ -112,7 +112,8 @@ impl Grid {
     let k = *corners.first().unwrap();
     let l = *corners
       .iter()
-      .find(|&&c| c != k && self.dist(k, c) == m).unwrap();
+      .find(|&&c| c != k && self.dist(k, c) == m)
+      .unwrap();
 
     let known = [(1u64, (47, 30)), (2, (29, 59)), (3, (56, 35))];
     let pts = known.map(|(_, p)| p);

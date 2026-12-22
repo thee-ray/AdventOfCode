@@ -23,7 +23,8 @@ fn part1(input: &str) -> String {
     .strip_prefix("Password start: ")
     .unwrap()
     .parse::<usize>()
-    .unwrap() - 1;
+    .unwrap()
+    - 1;
   let password_length = input
     .next()
     .unwrap()
@@ -35,7 +36,9 @@ fn part1(input: &str) -> String {
   let c = find_char(seed, password_start);
   c.to_string();
 
-  (password_start..password_start+password_length).map(|i| find_char(seed, i)).collect::<String>()
+  (password_start..password_start + password_length)
+    .map(|i| find_char(seed, i))
+    .collect::<String>()
 }
 
 fn part2(input: &str) -> String {
@@ -47,7 +50,9 @@ fn part2(input: &str) -> String {
     .strip_prefix("Password start: ")
     .unwrap()
     .parse::<usize>()
-    .unwrap() - 1 + 100000000000000;
+    .unwrap()
+    - 1
+    + 100000000000000;
   let password_length = input
     .next()
     .unwrap()
@@ -59,11 +64,15 @@ fn part2(input: &str) -> String {
   let c = find_char(seed, password_start);
   c.to_string();
 
-  (password_start..password_start+password_length).map(|i| find_char(seed, i)).collect::<String>()
+  (password_start..password_start + password_length)
+    .map(|i| find_char(seed, i))
+    .collect::<String>()
 }
 
 fn find_char(seed: &str, p: usize) -> char {
-  if p < seed.len() { return seed.chars().nth(p).unwrap() }
+  if p < seed.len() {
+    return seed.chars().nth(p).unwrap();
+  }
 
   //n - bucket number
   let n = (8 * (p - seed.len()) + 1) as f64;
@@ -71,10 +80,10 @@ fn find_char(seed: &str, p: usize) -> char {
   let n = n.floor() as usize;
 
   //k - position inside target bucket
-  let k = p - seed.len() - (n*(n+1))/2;
+  let k = p - seed.len() - (n * (n + 1)) / 2;
 
   //t - position from which p was copied
-  let t = 2*n - k;
+  let t = 2 * n - k;
 
   find_char(seed, t)
 }

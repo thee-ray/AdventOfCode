@@ -109,7 +109,12 @@ type Rooms = HashMap<char, Links>;
 fn doors(room: &Room) -> [Point; 4] {
   let last = side(room) - 1;
   let mid = last / 2;
-  [Point(mid, 0), Point(mid, last), Point(0, mid), Point(last, mid)]
+  [
+    Point(mid, 0),
+    Point(mid, last),
+    Point(0, mid),
+    Point(last, mid),
+  ]
 }
 
 /// level 0: every mundane room becomes one tile

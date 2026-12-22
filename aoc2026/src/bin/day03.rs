@@ -1,7 +1,5 @@
 use std::{cmp::min, collections::HashSet, fs, time::Instant};
 
-use itertools::Itertools;
-
 fn main() {
   let input = fs::read_to_string("data/day03.txt").expect("Unable to load input file");
 

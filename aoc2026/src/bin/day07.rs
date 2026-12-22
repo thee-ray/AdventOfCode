@@ -4,7 +4,6 @@ use std::{
   time::Instant,
 };
 
-use itertools::Itertools;
 use nalgebra::{DMatrix, DVector};
 
 fn main() {
