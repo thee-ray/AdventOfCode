@@ -1,19 +1,26 @@
-[package]
-name = "AdventOfCode"
-version = "0.1.0"
-edition = "2021"
-
 [workspace]
-members = [
-    "aoc2015",
-    "aoc2021",
-    "aoc2022",
-    "aoc2023",
-    "aoc2024",
-    "aoc2025",
-    "aoc2026",
-]
+resolver = "2"
+members = ["aoc*"]
 
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["Rafał Klusek"]
+publish = false
 
-[dependencies]
+[workspace.dependencies]
+hashbrown = "0.14.4"
+itertools = "0.13.0"
+lazy_static = "1.4.0"
+md5 = "0.7.0"
+microlp = "0.2"
+nalgebra = "0.35.0"
+ndarray = "0.15.4"
+num = "0.4.1"
+rand = "0.8.5"
+rayon = "1.10.0"
+regex = "1.11.1"
+serde_json = "1.0.64"
+
+[profile.dev]
+opt-level = 1
