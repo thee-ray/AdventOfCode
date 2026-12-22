@@ -1,11 +1,11 @@
 [package]
 name = "aoc2022"
 version.workspace = true
-edition = "2018"
+edition.workspace = true
 authors.workspace = true
 publish.workspace = true
 
 [dependencies]
-itertools = "0.10.5"
+itertools.workspace = true
 regex.workspace = true
 rayon.workspace = true

@@ -1,4 +1,0 @@
-[alias]
-# Run from inside a year directory (inputs are read from ./data):
-#   cd aoc2026 && cargo aoc day12
-aoc = "run --release --bin"
