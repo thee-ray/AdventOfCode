@@ -173,7 +173,7 @@ struct State<'a> {
 }
 
 impl<'a> State<'a> {
-  fn new(blueprint: &Blueprint) -> State {
+  fn new(blueprint: &Blueprint) -> State<'_> {
     State {
       blueprint,
       robots: Storage::new(1, 0, 0, 0),

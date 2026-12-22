@@ -4,7 +4,7 @@ use std::fs;
 
 fn main() {
   let input = fs::read_to_string("data/day09.txt").expect("Unable to load input file");
-  // println!("Part 1: {}", part1(&input));
+  println!("Part 1: {}", part1(&input));
   println!("Part 2: {}", part2(&input));
 }
 

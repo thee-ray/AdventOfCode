@@ -37,7 +37,7 @@ fn part1(input: &str) -> usize {
       row
         .iter()
         .enumerate()
-        .filter(|&(j, tree)| is_visible(&forest, i, j))
+        .filter(|&(j, _tree)| is_visible(&forest, i, j))
         .count()
     })
     .sum::<usize>()
@@ -76,7 +76,7 @@ fn part2(input: &str) -> i32 {
       row
         .iter()
         .enumerate()
-        .map(|(j, tree)| scenic_score(&forest, i, j))
+        .map(|(j, _tree)| scenic_score(&forest, i, j))
         .max()
         .unwrap()
     })

@@ -57,11 +57,11 @@ fn press_button(
       Pulse::High => high += 1,
       Pulse::Low => low += 1,
     }
-    let mut module = modules.get_mut(destination.as_str());
+    let module = modules.get_mut(destination.as_str());
     if module.is_none() {
       continue;
     }
-    let mut module = module.unwrap();
+    let module = module.unwrap();
     let new_pulse = module.pulse(source.as_str(), pulse);
 
     if new_pulse.is_none() {
@@ -128,9 +128,6 @@ enum Pulse {
 trait Module {
   fn pulse(&mut self, source: &str, pulse: Pulse) -> Option<Pulse>;
   fn update_inputs(&mut self, input: String);
-  fn all_inputs(&self) -> Option<bool> {
-    None
-  }
 }
 
 #[derive(Clone)]
@@ -187,10 +184,6 @@ impl Module for Conjunction {
 
   fn update_inputs(&mut self, input: String) {
     self.mem.insert(input, Pulse::Low);
-  }
-
-  fn all_inputs(&self) -> Option<bool> {
-    Some(self.mem.values().all(|&p| p == Pulse::High))
   }
 }
 

@@ -124,7 +124,7 @@ fn mundane_links(mundanes: &HashMap<char, Room>) -> Rooms {
     .map(|(&name, room)| {
       let doors = doors(room);
       let mut links = Links::new();
-      for (a, b) in (0..4).tuple_combinations() {
+      for [a, b] in (0..4).array_combinations() {
         if let Some(dist) = astar(room, doors[a], doors[b]) {
           links.insert((a, b), dist);
           links.insert((b, a), dist);

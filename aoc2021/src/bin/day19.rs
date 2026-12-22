@@ -67,7 +67,6 @@ fn part1(input: &str) -> i64 {
         scanners.remove(scanner_no);
       }
     };
-    scanner_to_remove = None;
   }
   scanners[0].len() as i64
 }
@@ -131,7 +130,6 @@ fn part2(input: &str) -> i64 {
         scanners.remove(scanner_no);
       }
     };
-    scanner_to_remove = None;
   }
   translations
     .iter()

@@ -1,5 +1,4 @@
 use itertools::{max, min};
-use std::array::IntoIter;
 use std::collections::HashMap;
 use std::fs;
 use std::iter::FromIterator;
@@ -85,15 +84,7 @@ impl DiracGameState {
   }
 
   fn roll3() -> HashMap<usize, usize> {
-    HashMap::<usize, usize>::from_iter(IntoIter::new([
-      (3, 1),
-      (4, 3),
-      (5, 6),
-      (6, 7),
-      (7, 6),
-      (8, 3),
-      (9, 1),
-    ]))
+    HashMap::<usize, usize>::from_iter([(3, 1), (4, 3), (5, 6), (6, 7), (7, 6), (8, 3), (9, 1)])
   }
 
   fn movve(&mut self, player: usize, how_many: usize) {

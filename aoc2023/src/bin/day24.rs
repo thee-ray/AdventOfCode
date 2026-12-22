@@ -1,6 +1,6 @@
 use itertools::Itertools;
+use num::{BigRational, Zero};
 use std::fs;
-use std::process::Command;
 use std::time::Instant;
 
 fn main() {
@@ -42,17 +42,91 @@ fn part1(input: &str) -> usize {
     .count()
 }
 
-fn part2(_: &str) -> usize {
-  let output = Command::new("python3")
-    .args(["src/bin/day24_2.py"])
-    .output()
-    .unwrap();
+fn part2(input: &str) -> i128 {
+  let hails = input.lines().map(parse_exact).collect::<Vec<_>>();
 
-  String::from_utf8(output.stdout)
-    .unwrap()
-    .trim()
-    .parse::<usize>()
-    .unwrap()
+  // A rock (P, V) hits hail (p, v) iff (P - p) x (V - v) = 0.
+  // Subtracting this equation for hails i and j cancels the P x V term:
+  //   P x (vj - vi) + (pj - pi) x V = pj x vj - pi x vi
+  // which is linear in P and V. Two pairs give 6 equations for 6 unknowns.
+  let (p0, v0) = &hails[0];
+  let mut rows = Vec::new();
+  for (pj, vj) in &hails[1..] {
+    let d = sub(vj, v0);
+    let e = sub(pj, p0);
+    let r = sub(&cross(pj, vj), &cross(p0, v0));
+    let candidate = [
+      [0, d[2], -d[1], 0, -e[2], e[1], r[0]],
+      [-d[2], 0, d[0], e[2], 0, -e[0], r[1]],
+      [d[1], -d[0], 0, -e[1], e[0], 0, r[2]],
+    ];
+    rows.extend(candidate);
+    if rows.len() == 6 {
+      if let Some(x) = solve(&rows) {
+        return x[0] + x[1] + x[2];
+      }
+      rows.truncate(3);
+    }
+  }
+  panic!("no solution found")
+}
+
+fn parse_exact(line: &str) -> ([i128; 3], [i128; 3]) {
+  let n = line
+    .split(['@', ','])
+    .map(|x| x.trim().parse::<i128>().unwrap())
+    .collect::<Vec<_>>();
+  ([n[0], n[1], n[2]], [n[3], n[4], n[5]])
+}
+
+fn sub(a: &[i128; 3], b: &[i128; 3]) -> [i128; 3] {
+  [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
+}
+
+fn cross(a: &[i128; 3], b: &[i128; 3]) -> [i128; 3] {
+  [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0],
+  ]
+}
+
+/// Solves a 6x6 linear system (augmented rows) exactly with Gaussian elimination.
+/// Returns None if the system is singular or the solution is not integral.
+fn solve(rows: &[[i128; 7]]) -> Option<[i128; 6]> {
+  let mut m = rows
+    .iter()
+    .map(|r| {
+      r.iter()
+        .map(|&x| BigRational::from_integer(x.into()))
+        .collect::<Vec<_>>()
+    })
+    .collect::<Vec<_>>();
+  let n = m.len();
+
+  for col in 0..n {
+    let pivot = (col..n).find(|&r| !m[r][col].is_zero())?;
+    m.swap(col, pivot);
+    for r in 0..n {
+      if r != col && !m[r][col].is_zero() {
+        let factor = &m[r][col] / &m[col][col];
+        for c in col..=n {
+          let delta = &factor * &m[col][c];
+          m[r][c] -= delta;
+        }
+      }
+    }
+  }
+
+  let mut x = [0; 6];
+  for i in 0..n {
+    let v = &m[i][n] / &m[i][i];
+    if !v.is_integer() {
+      return None;
+    }
+    x[i] = v.to_integer().try_into().ok()?;
+  }
+  Some(x)
 }
 
 fn crossing_point(line1: (f64, f64), line2: (f64, f64)) -> Option<(f64, f64)> {
@@ -100,14 +174,6 @@ impl Hail {
     let b = self.pos.1 - a * self.pos.0;
 
     (a, b)
-  }
-
-  fn signums(&self) -> (f64, f64, f64) {
-    (
-      self.vel.0.signum(),
-      self.vel.1.signum(),
-      self.vel.2.signum(),
-    )
   }
 
   fn is_in_future(&self, p: (f64, f64)) -> bool {

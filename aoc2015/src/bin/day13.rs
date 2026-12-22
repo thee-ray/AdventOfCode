@@ -36,7 +36,7 @@ fn part1(input: &str) -> i32 {
     })
     .collect::<Vec<_>>();
 
-  let mut people = parsed
+  let people = parsed
     .iter()
     .flat_map(|(a, b, _)| vec![a.clone(), b.clone()])
     .unique()
@@ -52,12 +52,12 @@ fn part1(input: &str) -> i32 {
         .map(|(a, b)| {
           parsed
             .iter()
-            .find(|(x, y, _)| (x == *a && y == *b))
+            .find(|(x, y, _)| x == *a && y == *b)
             .unwrap()
             .2
             + parsed
               .iter()
-              .find(|(x, y, _)| (y == *a && x == *b))
+              .find(|(x, y, _)| y == *a && x == *b)
               .unwrap()
               .2
         })
@@ -109,12 +109,12 @@ fn part2(input: &str) -> i32 {
         .map(|(a, b)| {
           parsed
             .iter()
-            .find(|(x, y, _)| (x == *a && y == *b))
+            .find(|(x, y, _)| x == *a && y == *b)
             .unwrap()
             .2
             + parsed
               .iter()
-              .find(|(x, y, _)| (y == *a && x == *b))
+              .find(|(x, y, _)| y == *a && x == *b)
               .unwrap()
               .2
         })

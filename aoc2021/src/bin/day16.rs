@@ -10,7 +10,6 @@ fn main() {
 struct Packet {
   version: u64,
   type_id: u64,
-  length_type_id: u64,
   value: u64,
   subpackets: Vec<Packet>,
 }
@@ -108,7 +107,6 @@ fn parse_literal_packet(line: &str) -> (Packet, usize) {
   let packet = Packet {
     version: str_to_int(&line[..3]),
     type_id: str_to_int(&line[3..6]),
-    length_type_id: 0,
     value: value,
     subpackets: Vec::new(),
   };
@@ -127,7 +125,6 @@ fn parse_operator0(line: &str) -> (Packet, usize) {
   let packet = Packet {
     version: str_to_int(&line[..3]),
     type_id: str_to_int(&line[3..6]),
-    length_type_id: str_to_int(&line[6..7]),
     value: 0,
     subpackets: subpackets,
   };
@@ -147,7 +144,6 @@ fn parse_operator1(line: &str) -> (Packet, usize) {
   let packet = Packet {
     version: str_to_int(&line[..3]),
     type_id: str_to_int(&line[3..6]),
-    length_type_id: str_to_int(&line[6..7]),
     value: 0,
     subpackets: subpackets,
   };

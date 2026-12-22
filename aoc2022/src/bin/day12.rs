@@ -29,9 +29,9 @@ fn parse(input: &str) -> (HashMap<(i32, i32), i32>, (i32, i32), (i32, i32)) {
     .flatten()
     .collect::<HashMap<(i32, i32), i32>>();
 
-  let start = *grid.iter().find(|&(pos, &c)| c == 'S' as i32).unwrap().0;
+  let start = *grid.iter().find(|&(_pos, &c)| c == 'S' as i32).unwrap().0;
   grid.insert(start, 'a' as i32);
-  let end = *grid.iter().find(|&(pos, &c)| c == 'E' as i32).unwrap().0;
+  let end = *grid.iter().find(|&(_pos, &c)| c == 'E' as i32).unwrap().0;
   grid.insert(end, 'z' as i32);
 
   (grid, start, end)
@@ -48,7 +48,8 @@ fn part1(input: &str) -> i32 {
 
   let dirs: [(i32, i32); 4] = [(1, 0), (-1, 0), (0, 1), (0, -1)];
 
-  while let o = to_visit.pop_back().unwrap() {
+  loop {
+    let o = to_visit.pop_back().unwrap();
     if o == end {
       return scores.get(&o).unwrap().clone();
     }
@@ -63,7 +64,6 @@ fn part1(input: &str) -> i32 {
       }
     }
   }
-  unreachable!();
 }
 
 fn part2(input: &str) -> i32 {
@@ -77,7 +77,8 @@ fn part2(input: &str) -> i32 {
 
   let dirs: [(i32, i32); 4] = [(1, 0), (-1, 0), (0, 1), (0, -1)];
 
-  while let o = to_visit.pop_back().unwrap() {
+  loop {
+    let o = to_visit.pop_back().unwrap();
     if o == end {
       return scores.get(&o).unwrap().clone();
     }
@@ -97,5 +98,4 @@ fn part2(input: &str) -> i32 {
       }
     }
   }
-  unreachable!();
 }

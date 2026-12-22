@@ -185,7 +185,7 @@ fn part2(input: &str) -> String {
     let z_n = format!("z{:0>2}", n);
     let xy_xor = instructions
       .iter()
-      .find(|(out, instruction)| {
+      .find(|(_out, instruction)| {
         (instruction.in1 == x_n && instruction.in2 == y_n && instruction.op == "XOR")
           || (instruction.in2 == x_n && instruction.in1 == y_n && instruction.op == "XOR")
       })

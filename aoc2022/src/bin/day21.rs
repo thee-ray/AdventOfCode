@@ -43,7 +43,7 @@ impl<'a> Monke<'a> {
 const ROOT: &str = "root";
 const HUMAN: &str = "humn";
 
-fn parse(input: &str) -> HashMap<&str, Monke> {
+fn parse(input: &str) -> HashMap<&str, Monke<'_>> {
   input
     .split("\n")
     .map(|line| {

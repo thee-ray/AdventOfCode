@@ -25,14 +25,14 @@ struct Valve<'a> {
 }
 
 impl<'a> Valve<'a> {
-  fn new(rate: usize, neighbours_raw: &str) -> Valve {
+  fn new(rate: usize, neighbours_raw: &str) -> Valve<'_> {
     Valve {
       rate,
       neighbours: neighbours_raw.split(", ").map(|x| (x, 1)).collect(),
     }
   }
 
-  fn expanded(&self, graph: &HashMap<&str, Valve<'a>>, id: &str) -> Valve {
+  fn expanded(&self, graph: &HashMap<&str, Valve<'a>>, id: &str) -> Valve<'_> {
     let mut new_neighbours: HashMap<&str, usize> = self.neighbours.clone();
     loop {
       let mut neighbours_to_add: HashMap<&str, usize> = HashMap::new();
@@ -59,7 +59,7 @@ impl<'a> Valve<'a> {
   }
 }
 
-fn parse(input: &str) -> HashMap<&str, Valve> {
+fn parse(input: &str) -> HashMap<&str, Valve<'_>> {
   let re = Regex::new(r"Valve (.+) has flow rate=(\d+); tunnels? leads? to valves? (.+)").unwrap();
   input
     .split("\n")
@@ -188,7 +188,7 @@ struct State<'a> {
 }
 
 impl<'a> State<'a> {
-  fn new(path: Vec<&'a str>, cost: usize, score: usize) -> State {
+  fn new(path: Vec<&'a str>, cost: usize, score: usize) -> State<'a> {
     State { path, cost, score }
   }
 }

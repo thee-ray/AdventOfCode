@@ -90,7 +90,7 @@ fn part2(input: &str) -> i64 {
 }
 
 fn step_1<'a>(path: Vec<&'a str>, map: &'a HashMap<&str, Vec<&str>>) -> Vec<Vec<&'a str>> {
-  let last_cave = path.last().unwrap().clone();
+  let last_cave = *path.last().unwrap();
   if last_cave == "end" {
     return vec![path];
   };
@@ -101,7 +101,7 @@ fn step_1<'a>(path: Vec<&'a str>, map: &'a HashMap<&str, Vec<&str>>) -> Vec<Vec<
   let mut new_paths: Vec<Vec<&str>> = Vec::new();
   let next_caves = map.get(last_cave).unwrap();
   for &cave in next_caves {
-    let mut new_path = path.iter().map(|e| e.clone()).collect::<Vec<&str>>();
+    let mut new_path = path.iter().map(|e| *e).collect::<Vec<&str>>();
     new_path.push(cave);
     new_paths.push(new_path);
   }
@@ -123,7 +123,7 @@ fn is_invalid_1(path: &Vec<&str>) -> bool {
 }
 
 fn step_2<'a>(path: Vec<&'a str>, map: &'a HashMap<&str, Vec<&str>>) -> Vec<Vec<&'a str>> {
-  let last_cave = path.last().unwrap().clone();
+  let last_cave = *path.last().unwrap();
   if is_invalid_2(&path) {
     return vec![];
   };
@@ -134,7 +134,7 @@ fn step_2<'a>(path: Vec<&'a str>, map: &'a HashMap<&str, Vec<&str>>) -> Vec<Vec<
   let mut new_paths: Vec<Vec<&str>> = Vec::new();
   let next_caves = map.get(last_cave).unwrap();
   for &cave in next_caves {
-    let mut new_path = path.iter().map(|e| e.clone()).collect::<Vec<&str>>();
+    let mut new_path = path.iter().map(|e| *e).collect::<Vec<&str>>();
     new_path.push(cave);
     new_paths.push(new_path);
   }

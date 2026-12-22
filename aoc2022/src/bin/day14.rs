@@ -63,7 +63,7 @@ fn part1(input: &str) -> usize {
   let mut blocks = parse(input);
   let origin = (500 as u64, 0 as u64);
 
-  let abbys_level = blocks.keys().map(|(x, y)| y).max().unwrap() + 1;
+  let abbys_level = blocks.keys().map(|(_x, y)| y).max().unwrap() + 1;
 
   'outer: loop {
     let mut sand = origin.clone();
@@ -101,7 +101,7 @@ fn part2(input: &str) -> usize {
   let mut blocks = parse(input);
   let origin = (500 as u64, 0 as u64);
 
-  let abbys_level = blocks.keys().map(|(x, y)| y).max().unwrap() + 2;
+  let abbys_level = blocks.keys().map(|(_x, y)| y).max().unwrap() + 2;
 
   'outer: loop {
     let mut sand = origin.clone();

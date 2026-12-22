@@ -146,17 +146,3 @@ fn score(set: &HashSet<(i64, i64)>) -> i64 {
   let max_y = set.iter().map(|x| x.1).max().unwrap();
   ((max_x - min_x + 1).abs() * (max_y - min_y + 1).abs()) - set.len() as i64
 }
-
-fn print(set: &HashSet<(i64, i64)>) {
-  let min_x = set.iter().map(|x| x.0).min().unwrap();
-  let max_x = set.iter().map(|x| x.0).max().unwrap();
-  let min_y = set.iter().map(|x| x.1).min().unwrap();
-  let max_y = set.iter().map(|x| x.1).max().unwrap();
-
-  for x in min_x..max_x + 1 {
-    for y in min_y..max_y + 1 {
-      print!("{}", if set.contains(&(x, y)) { "#" } else { "." });
-    }
-    print!("\n")
-  }
-}

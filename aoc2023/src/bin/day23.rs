@@ -34,7 +34,7 @@ fn part1(input: &str) -> usize {
     .unwrap()
     .0;
 
-  let mut visited = HashSet::new();
+  let visited = HashSet::new();
   longest_possible_path(&grid, start, target, visited)
 }
 
@@ -165,7 +165,7 @@ fn collapse(
 fn intersection(grid: &HashMap<(isize, isize), char>) -> Vec<(isize, isize)> {
   grid
     .iter()
-    .filter(|(pos, c)| **c != '#')
+    .filter(|(_pos, c)| **c != '#')
     .filter(|(pos, _)| {
       let neighbours_count = vec![(0, 1), (0, -1), (1, 0), (-1, 0)]
         .iter()
@@ -189,8 +189,8 @@ fn longest_possible_path_collapsed(
 
   grid[&pos]
     .iter()
-    .filter(|(next_pos, dist)| !visited.contains(&next_pos))
-    .map(|(next_pos, dist)| {
+    .filter(|(next_pos, _dist)| !visited.contains(&next_pos))
+    .map(|(next_pos, _dist)| {
       if *next_pos == target {
         let mut visited = visited.clone();
         visited.push(target);

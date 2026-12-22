@@ -65,7 +65,7 @@ fn parse_map(input: &str) -> HashMap<(i64, i64), Tile> {
 }
 
 fn parse_instructions(input: &str) -> Vec<Move> {
-  let numbers = input.clone().replace("R", " ").replace("L", " ");
+  let numbers = input.replace("R", " ").replace("L", " ");
   let mut numbers = numbers
     .split(" ")
     .map(|s| Move::Forward(s.parse::<i64>().unwrap()));

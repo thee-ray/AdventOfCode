@@ -27,7 +27,7 @@ fn part1(input: &str) -> usize {
   let dim_i = grid.len();
   let dim_j = grid.get(0).unwrap().len();
 
-  tiltN(&mut grid, dim_i, dim_j);
+  tilt_n(&mut grid, dim_i, dim_j);
 
   score(&grid, dim_i)
 }
@@ -43,8 +43,8 @@ fn part2(input: &str) -> usize {
 
   let mut cache = HashMap::<u64, (usize, usize)>::new();
 
-  let mut cycle_len = 0;
-  let mut cycle_start = 0;
+  let cycle_len;
+  let cycle_start;
 
   let mut i = 0;
   loop {
@@ -57,10 +57,10 @@ fn part2(input: &str) -> usize {
       break;
     }
 
-    tiltN(&mut grid, dim_i, dim_j);
-    tiltW(&mut grid, dim_i, dim_j);
-    tiltS(&mut grid, dim_i, dim_j);
-    tiltE(&mut grid, dim_i, dim_j);
+    tilt_n(&mut grid, dim_i, dim_j);
+    tilt_w(&mut grid, dim_i, dim_j);
+    tilt_s(&mut grid, dim_i, dim_j);
+    tilt_e(&mut grid, dim_i, dim_j);
 
     cache.insert(hash.finish(), (i, score(&grid, dim_i)));
     i += 1;
@@ -70,7 +70,7 @@ fn part2(input: &str) -> usize {
   cache.iter().find(|(_, (i, _))| *i == target).unwrap().1.1
 }
 
-fn tiltN(grid: &mut Vec<Vec<char>>, dim_i: usize, dim_j: usize) {
+fn tilt_n(grid: &mut Vec<Vec<char>>, dim_i: usize, dim_j: usize) {
   let dir = (-1, 0);
 
   for i in 0..dim_i {
@@ -80,7 +80,7 @@ fn tiltN(grid: &mut Vec<Vec<char>>, dim_i: usize, dim_j: usize) {
   }
 }
 
-fn tiltS(grid: &mut Vec<Vec<char>>, dim_i: usize, dim_j: usize) {
+fn tilt_s(grid: &mut Vec<Vec<char>>, dim_i: usize, dim_j: usize) {
   let dir = (1, 0);
 
   for i in (0..dim_i).rev() {
@@ -90,7 +90,7 @@ fn tiltS(grid: &mut Vec<Vec<char>>, dim_i: usize, dim_j: usize) {
   }
 }
 
-fn tiltW(grid: &mut Vec<Vec<char>>, dim_i: usize, dim_j: usize) {
+fn tilt_w(grid: &mut Vec<Vec<char>>, dim_i: usize, dim_j: usize) {
   let dir = (0, -1);
 
   for j in 0..dim_j {
@@ -100,7 +100,7 @@ fn tiltW(grid: &mut Vec<Vec<char>>, dim_i: usize, dim_j: usize) {
   }
 }
 
-fn tiltE(grid: &mut Vec<Vec<char>>, dim_i: usize, dim_j: usize) {
+fn tilt_e(grid: &mut Vec<Vec<char>>, dim_i: usize, dim_j: usize) {
   let dir = (0, 1);
 
   for j in (0..dim_j).rev() {
